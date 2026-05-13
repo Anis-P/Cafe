@@ -1,0 +1,3947 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sky Bee Cafe - Premium Indian Coffee Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <style>
+        :root {
+            --primary: #2D2016;
+            --primary-light: #4A3728;
+            --accent: #C8956C;
+            --accent-light: #E8C4A0;
+            --accent-dark: #A07050;
+            --cream: #FFF8F0;
+            --cream-dark: #F0E4D4;
+            --green: #5B8C5A;
+            --green-light: #7DB87C;
+            --rose: #D4A0A0;
+            --rose-dark: #B87878;
+            --purple: #8B6FA0;
+            --text-primary: #2D2016;
+            --text-secondary: #6B5B4E;
+            --text-light: #9B8B7E;
+            --bg-dark: #1A1410;
+            --bg-darker: #0F0C09;
+            --white: #FFFFFF;
+            --shadow-sm: 0 2px 8px rgba(45,32,22,0.08);
+            --shadow-md: 0 4px 20px rgba(45,32,22,0.12);
+            --shadow-lg: 0 8px 40px rgba(45,32,22,0.16);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-primary);
+            background: var(--cream);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 248, 240, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-sm);
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--primary);
+        }
+
+        .nav-logo .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 20px;
+        }
+
+        .nav-logo .logo-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-logo .logo-sub {
+            font-size: 10px;
+            color: var(--text-light);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: -4px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .nav-actions button {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-actions button:hover {
+            color: var(--primary);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: var(--white);
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .mobile-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 248, 240, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: var(--primary);
+            font-size: 24px;
+            font-weight: 500;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .mobile-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 32px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            padding-top: 100px;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--cream-dark) 50%, #F5E6D3 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(200,149,108,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(91,140,90,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            padding: 40px 0;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(200,149,108,0.15);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-dark);
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero-badge i {
+            font-size: 14px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .hero-title span {
+            color: var(--accent);
+            position: relative;
+        }
+
+        .hero-description {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .hero-stats {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .hero-stat-number span {
+            color: var(--accent);
+        }
+
+        .hero-stat-label {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .hero-customers {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-avatars {
+            display: flex;
+        }
+
+        .hero-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid var(--cream);
+            margin-left: -10px;
+            overflow: hidden;
+        }
+
+        .hero-avatar:first-child {
+            margin-left: 0;
+        }
+
+        .hero-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-avatars-text {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .hero-avatars-text strong {
+            color: var(--primary);
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-main-image {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-main-image img {
+            width: 320px;
+            height: auto;
+            filter: drop-shadow(0 20px 40px rgba(45,32,22,0.2));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-circle {
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border: 2px dashed rgba(200,149,108,0.3);
+            border-radius: 50%;
+            z-index: 1;
+            animation: rotate 20s linear infinite;
+        }
+
+        .hero-floating-card {
+            position: absolute;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            box-shadow: var(--shadow-md);
+            z-index: 3;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .hero-floating-card.card-1 {
+            top: 20%;
+            right: -10%;
+            animation-delay: -1s;
+        }
+
+        .hero-floating-card.card-2 {
+            bottom: 15%;
+            left: -5%;
+            animation-delay: -2s;
+        }
+
+        .hero-floating-card .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        .hero-floating-card .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .hero-floating-card .card-sub {
+            font-size: 11px;
+            color: var(--text-light);
+        }
+
+        .hero-coffee-beans {
+            position: absolute;
+            z-index: 1;
+        }
+
+        .hero-coffee-beans .bean {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.3;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ===== SECTION STYLES ===== */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            font-size: 15px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* ===== PRODUCTS SECTION ===== */
+        .products-section {
+            background: var(--white);
+        }
+
+        .products-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+
+        .products-tab {
+            padding: 10px 24px;
+            border: 2px solid var(--cream-dark);
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            background: transparent;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .products-tab:hover,
+        .products-tab.active {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .product-card {
+            background: var(--cream);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-card-image {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--cream-dark), var(--cream));
+        }
+
+        .product-card-image img {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-card-image img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge-new {
+            background: var(--green);
+            color: var(--white);
+        }
+
+        .badge-popular {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .badge-offer {
+            background: var(--rose);
+            color: var(--white);
+        }
+
+        .product-wishlist {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--white);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .product-wishlist:hover,
+        .product-wishlist.active {
+            background: var(--rose);
+            color: var(--white);
+        }
+
+        .product-card-info {
+            padding: 20px;
+        }
+
+        .product-card-category {
+            font-size: 11px;
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .product-card-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .product-card-desc {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .product-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .product-card-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .product-card-price span {
+            font-size: 13px;
+            color: var(--text-light);
+            text-decoration: line-through;
+            font-weight: 400;
+            margin-left: 4px;
+        }
+
+        .product-card-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #F5A623;
+            font-size: 12px;
+        }
+
+        .product-card-rating span {
+            color: var(--text-light);
+            font-size: 11px;
+        }
+
+        .product-add-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .product-add-btn:hover {
+            background: var(--accent);
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-section {
+            background: var(--cream);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-images {
+            position: relative;
+        }
+
+        .about-img-main {
+            width: 100%;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-img-main img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+        }
+
+        .about-img-small {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 200px;
+            height: 200px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 6px solid var(--cream);
+            box-shadow: var(--shadow-md);
+        }
+
+        .about-img-small img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-experience-badge {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 120px;
+            height: 120px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .about-experience-badge .number {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .about-experience-badge .text {
+            font-size: 11px;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .about-content .section-label {
+            justify-content: flex-start;
+        }
+
+        .about-content .section-title {
+            text-align: left;
+            font-size: 36px;
+        }
+
+        .about-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .about-feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(200,149,108,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .about-feature-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        /* ===== WHY CHOOSE US ===== */
+        .why-section {
+            background: var(--white);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
+        }
+
+        .why-card {
+            text-align: center;
+            padding: 32px 20px;
+            background: var(--cream);
+            border-radius: var(--radius-lg);
+            transition: var(--transition);
+        }
+
+        .why-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+            background: var(--accent);
+        }
+
+        .why-card:hover .why-icon {
+            background: rgba(255,255,255,0.2);
+            color: var(--white);
+        }
+
+        .why-card:hover .why-title,
+        .why-card:hover .why-text {
+            color: var(--white);
+        }
+
+        .why-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: rgba(200,149,108,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .why-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+            transition: var(--transition);
+        }
+
+        .why-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        /* ===== EXPERIENCE SECTION ===== */
+        .experience-section {
+            background: var(--cream);
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            align-items: center;
+        }
+
+        .experience-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .experience-center img {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: var(--shadow-lg);
+            border: 8px solid var(--white);
+        }
+
+        .experience-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .experience-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .experience-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .experience-card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        .experience-card:nth-child(1) .experience-card-icon {
+            background: rgba(200,149,108,0.15);
+            color: var(--accent);
+        }
+
+        .experience-card:nth-child(2) .experience-card-icon {
+            background: rgba(91,140,90,0.15);
+            color: var(--green);
+        }
+
+        .experience-card:nth-child(3) .experience-card-icon {
+            background: rgba(139,111,160,0.15);
+            color: var(--purple);
+        }
+
+        .experience-card:nth-child(4) .experience-card-icon {
+            background: rgba(212,160,160,0.15);
+            color: var(--rose-dark);
+        }
+
+        .experience-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .experience-card-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials-section {
+            background: var(--white);
+        }
+
+        .testimonials-slider {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .testimonial-card {
+            background: var(--cream);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .testimonial-quote {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 48px;
+            color: var(--accent-light);
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testimonial-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .testimonial-role {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .testimonial-rating {
+            display: flex;
+            gap: 2px;
+            color: #F5A623;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery-section {
+            background: var(--cream);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 250px);
+            gap: 16px;
+        }
+
+        .gallery-item {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(45,32,22,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            color: var(--white);
+            font-size: 32px;
+        }
+
+        /* ===== OFFER BANNER ===== */
+        .offer-section {
+            padding: 0;
+        }
+
+        .offer-banner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .offer-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: var(--radius-xl);
+            padding: 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(200,149,108,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .offer-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .offer-label {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--white);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .offer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .offer-title span {
+            color: var(--accent);
+        }
+
+        .offer-text {
+            font-size: 15px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 24px;
+            line-height: 1.8;
+        }
+
+        .offer-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .offer-image img {
+            width: 300px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ===== BLOG SECTION ===== */
+        .blog-section {
+            background: var(--white);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .blog-card {
+            background: var(--cream);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .blog-card-image {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .blog-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .blog-card:hover .blog-card-image img {
+            transform: scale(1.1);
+        }
+
+        .blog-card-content {
+            padding: 24px;
+        }
+
+        .blog-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .blog-card-tag {
+            font-size: 11px;
+            padding: 4px 12px;
+            background: rgba(200,149,108,0.15);
+            color: var(--accent-dark);
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .blog-card-date {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .blog-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .blog-card-excerpt {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ===== NEWSLETTER ===== */
+        .newsletter-section {
+            background: var(--cream);
+            padding: 80px 0;
+        }
+
+        .newsletter-card {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .newsletter-inner {
+            background: linear-gradient(135deg, var(--cream-dark) 0%, var(--accent-light) 100%);
+            border-radius: var(--radius-xl);
+            padding: 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-inner::before {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(200,149,108,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .newsletter-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .newsletter-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .newsletter-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 50px;
+            font-size: 14px;
+            background: rgba(255,255,255,0.8);
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        .newsletter-form input:focus {
+            border-color: var(--accent);
+            background: var(--white);
+        }
+
+        .newsletter-form button {
+            padding: 14px 32px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+            white-space: nowrap;
+        }
+
+        .newsletter-form button:hover {
+            background: var(--accent);
+        }
+
+        .newsletter-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .newsletter-image img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--bg-dark);
+            color: rgba(255,255,255,0.7);
+            padding: 80px 0 0;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            padding-bottom: 60px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-brand .nav-logo .logo-text {
+            color: var(--white);
+        }
+
+        .footer-brand .nav-logo .logo-sub {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            line-height: 1.8;
+            margin-top: 16px;
+            margin-bottom: 24px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .footer-column h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--white);
+            margin-bottom: 24px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--accent);
+            padding-left: 4px;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .footer-contact-item i {
+            color: var(--accent);
+            margin-top: 4px;
+        }
+
+        .footer-contact-item span {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .footer-bottom {
+            padding: 24px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .footer-bottom a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* ===== ABOUT PAGE ===== */
+        .page-hero {
+            padding: 140px 0 80px;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--cream-dark) 100%);
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .page-hero p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .breadcrumb a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .breadcrumb span {
+            color: var(--accent);
+            font-size: 14px;
+        }
+
+        /* ===== MENU PAGE ===== */
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+
+        .menu-category-btn {
+            padding: 10px 24px;
+            border: 2px solid var(--cream-dark);
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--white);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .menu-category-btn:hover,
+        .menu-category-btn.active {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .menu-item {
+            display: flex;
+            gap: 20px;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+
+        .menu-item-image {
+            width: 120px;
+            height: 120px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .menu-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .menu-item-info {
+            flex: 1;
+        }
+
+        .menu-item-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .menu-item-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .menu-item-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .menu-item-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--accent-dark);
+        }
+
+        /* ===== CONTACT PAGE ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 24px;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            margin-bottom: 16px;
+            transition: var(--transition);
+        }
+
+        .contact-info-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-info-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(200,149,108,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .contact-info-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .contact-info-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .contact-form {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid var(--cream-dark);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            transition: var(--transition);
+            background: var(--cream);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--accent);
+            background: var(--white);
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* ===== CART PAGE ===== */
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        .cart-items {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--cream-dark);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            color: var(--accent-dark);
+            font-weight: 600;
+        }
+
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cart-item-qty button {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 2px solid var(--cream-dark);
+            background: var(--cream);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .cart-item-qty button:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .cart-summary {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .cart-summary h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 24px;
+            color: var(--primary);
+        }
+
+        .cart-summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .cart-summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 2px solid var(--cream-dark);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* ===== CHECKOUT PAGE ===== */
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+        }
+
+        .checkout-section {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .checkout-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 24px;
+            color: var(--primary);
+        }
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            border: 2px solid var(--cream-dark);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .payment-option:hover,
+        .payment-option.active {
+            border-color: var(--accent);
+            background: rgba(200,149,108,0.05);
+        }
+
+        .payment-option input[type="radio"] {
+            accent-color: var(--accent);
+        }
+
+        /* ===== PRODUCT DETAIL PAGE ===== */
+        .product-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .product-detail-gallery {
+            position: sticky;
+            top: 100px;
+        }
+
+        .product-detail-main-image {
+            width: 100%;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .product-detail-main-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+
+        .product-detail-thumbs {
+            display: flex;
+            gap: 12px;
+        }
+
+        .product-detail-thumb {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: var(--transition);
+        }
+
+        .product-detail-thumb.active,
+        .product-detail-thumb:hover {
+            border-color: var(--accent);
+        }
+
+        .product-detail-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-detail-info h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .product-detail-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .product-detail-rating .stars {
+            color: #F5A623;
+            font-size: 14px;
+        }
+
+        .product-detail-rating span {
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        .product-detail-price {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--accent-dark);
+            margin-bottom: 24px;
+        }
+
+        .product-detail-desc {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .product-detail-ingredients {
+            margin-bottom: 24px;
+        }
+
+        .product-detail-ingredients h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .ingredient-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .ingredient-tag {
+            padding: 6px 14px;
+            background: var(--cream);
+            border-radius: 50px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .product-detail-actions {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .product-detail-actions .btn-primary {
+            flex: 1;
+        }
+
+        .size-selector {
+            margin-bottom: 24px;
+        }
+
+        .size-selector h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 12px;
+        }
+
+        .size-option {
+            padding: 10px 24px;
+            border: 2px solid var(--cream-dark);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+            background: var(--cream);
+        }
+
+        .size-option:hover,
+        .size-option.active {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .related-products {
+            margin-top: 60px;
+        }
+
+        /* ===== BLOG PAGE ===== */
+        .blog-page-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        /* ===== GALLERY PAGE ===== */
+        .gallery-page-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .gallery-page-item {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            height: 300px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-page-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-page-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* ===== LIGHTBOX ===== */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: var(--radius-md);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 32px;
+            color: var(--white);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            z-index: 999;
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+        }
+
+        .back-to-top.visible {
+            display: flex;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        /* ===== NOTIFICATION ===== */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 16px 24px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 9999;
+            transform: translateX(200%);
+            transition: var(--transition);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification i {
+            color: var(--green);
+            font-size: 20px;
+        }
+
+        .notification span {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                order: 2;
+            }
+
+            .hero-visual {
+                order: 1;
+            }
+
+            .hero-description {
+                margin: 0 auto 32px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-main-image img {
+                width: 250px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .why-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .experience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .offer-card {
+                grid-template-columns: 1fr;
+                padding: 40px;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cart-layout,
+            .checkout-grid,
+            .contact-grid,
+            .product-detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-detail-gallery {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .experience-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-slider {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: auto;
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+            }
+
+            .blog-grid,
+            .menu-grid,
+            .blog-page-grid,
+            .gallery-page-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+
+            .offer-card,
+            .newsletter-inner {
+                padding: 32px;
+            }
+
+            .offer-title {
+                font-size: 28px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-floating-card {
+                display: none;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading screen */
+        .loading-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--cream);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 24px;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--cream-dark);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 24px;
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Sky Bee Cafe</div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Item added to cart!</span>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+        <img id="lightboxImg" src="" alt="">
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-close" onclick="closeMobileMenu()"><i class="fas fa-times"></i></button>
+        <a href="#" onclick="navigateTo('home'); closeMobileMenu();">Home</a>
+        <a href="#" onclick="navigateTo('about'); closeMobileMenu();">About Us</a>
+        <a href="#" onclick="navigateTo('menu'); closeMobileMenu();">Menu</a>
+        <a href="#" onclick="navigateTo('gallery'); closeMobileMenu();">Gallery</a>
+        <a href="#" onclick="navigateTo('blogs'); closeMobileMenu();">Blog</a>
+        <a href="#" onclick="navigateTo('contact'); closeMobileMenu();">Contact</a>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" onclick="navigateTo('home'); return false;">
+                <div class="logo-icon"><i class="fas fa-bee"></i></div>
+                <div>
+                    <div class="logo-text">Sky Bee</div>
+                    <div class="logo-sub">Cafe & Bakery</div>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#" class="active" onclick="navigateTo('home'); return false;">Home</a></li>
+                <li><a href="#" onclick="navigateTo('about'); return false;">About Us</a></li>
+                <li><a href="#" onclick="navigateTo('menu'); return false;">Menu</a></li>
+                <li><a href="#" onclick="navigateTo('gallery'); return false;">Gallery</a></li>
+                <li><a href="#" onclick="navigateTo('blogs'); return false;">Blog</a></li>
+                <li><a href="#" onclick="navigateTo('contact'); return false;">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button onclick="navigateTo('cart')" title="Cart"><i class="fas fa-shopping-bag"></i><span class="cart-count" id="cartCount">0</span></button>
+                <button onclick="navigateTo('contact')" title="Search"><i class="fas fa-search"></i></button>
+                <button class="mobile-toggle" onclick="openMobileMenu()">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <div class="page active" id="page-home">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-container">
+                <div class="hero-content" data-aos="fade-right">
+                    <div class="hero-badge">
+                        <i class="fas fa-star"></i>
+                        Premium Indian Coffee Since 2018
+                    </div>
+                    <h1 class="hero-title">
+                        Enhance Your <span>Coffee</span> Experience With <span>Sky Bee</span>
+                    </h1>
+                    <p class="hero-description">
+                        Discover carefully crafted Indian coffee blends that elevate every sip. From Chikmagalur estates to your cup — experience the authentic taste of India's finest.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn-primary" onclick="navigateTo('menu'); return false;">
+                            <i class="fas fa-coffee"></i> Explore Menu
+                        </a>
+                        <a href="#" class="btn-secondary" onclick="navigateTo('about'); return false;">
+                            Our Story <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-customers">
+                            <div class="hero-avatars">
+                                <div class="hero-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt=""></div>
+                                <div class="hero-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" alt=""></div>
+                                <div class="hero-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face" alt=""></div>
+                                <div class="hero-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face" alt=""></div>
+                            </div>
+                            <div class="hero-avatars-text">
+                                <strong>19K+</strong> happy<br>customers
+                            </div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-number">+1000</div>
+                            <div class="hero-stat-label">Our Products</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-number">+7400</div>
+                            <div class="hero-stat-label">Total Reviews</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-number">+2000</div>
+                            <div class="hero-stat-label">Total Customers</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual" data-aos="fade-left">
+                    <div class="hero-circle"></div>
+                    <div class="hero-main-image">
+                        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&h=500&fit=crop" alt="Indian Coffee Cup">
+                    </div>
+                    <div class="hero-floating-card card-1">
+                        <div class="card-icon" style="background:rgba(200,149,108,0.15); color: var(--accent);">
+                            <i class="fas fa-coffee"></i>
+                        </div>
+                        <div class="card-title">Filter Coffee</div>
+                        <div class="card-sub">South Indian Special</div>
+                    </div>
+                    <div class="hero-floating-card card-2">
+                        <div class="card-icon" style="background:rgba(91,140,90,0.15); color: var(--green);">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="card-title">Organic Beans</div>
+                        <div class="card-sub">From Chikmagalur</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section class="section products-section" id="products-section">
+            <div class="section-container">
+                <div class="section-header" data-aos="fade-up">
+                    <div class="section-label"><i class="fas fa-coffee"></i> Our Menu</div>
+                    <h2 class="section-title">Explore Our Recent Products</h2>
+                    <p class="section-subtitle">Discover our handcrafted beverages and delicious snacks made with love using premium Indian ingredients.</p>
+                </div>
+                <div class="products-tabs" data-aos="fade-up">
+                    <button class="products-tab active" onclick="filterProducts('all', this)">All</button>
+                    <button class="products-tab" onclick="filterProducts('coffee', this)">Coffee</button>
+                    <button class="products-tab" onclick="filterProducts('cold', this)">Cold Drinks</button>
+                    <button class="products-tab" onclick="filterProducts('snacks', this)">Snacks</button>
+                    <button class="products-tab" onclick="filterProducts('desserts', this)">Desserts</button>
+                    <button class="products-tab" onclick="filterProducts('bakery', this)">Bakery</button>
+                </div>
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section about-section">
+            <div class="section-container">
+                <div class="about-grid">
+                    <div class="about-images" data-aos="fade-right">
+                        <div class="about-img-main">
+                            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&h=450&fit=crop" alt="Cafe Interior">
+                        </div>
+                        <div class="about-img-small">
+                            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=300&h=300&fit=crop" alt="Coffee Making">
+                        </div>
+                        <div class="about-experience-badge">
+                            <div class="number">7+</div>
+                            <div class="text">Years<br>Experience</div>
+                        </div>
+                    </div>
+                    <div class="about-content" data-aos="fade-left">
+                        <div class="section-label"><i class="fas fa-heart"></i> About Us</div>
+                        <h2 class="section-title">Discover the Best Indian Coffee</h2>
+                        <p class="about-text">
+                            Sky Bee Cafe is a premium Indian cafe that prides itself on quality coffee, freshly brewed using beans sourced from the finest estates of Karnataka, Kerala, and Tamil Nadu. Every cup tells a story of tradition and passion.
+                        </p>
+                        <p class="about-text">
+                            We believe in creating an experience that goes beyond just coffee — it's about bringing people together, sharing moments, and enjoying the richness of Indian flavors.
+                        </p>
+                        <div class="about-features">
+                            <div class="about-feature">
+                                <div class="about-feature-icon"><i class="fas fa-seedling"></i></div>
+                                <div class="about-feature-text">Farm Fresh Beans</div>
+                            </div>
+                            <div class="about-feature">
+                                <div class="about-feature-icon"><i class="fas fa-award"></i></div>
+                                <div class="about-feature-text">Award Winning Taste</div>
+                            </div>
+                            <div class="about-feature">
+                                <div class="about-feature-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                                <div class="about-feature-text">Made With Love</div>
+                            </div>
+                            <div class="about-feature">
+                                <div class="about-feature-icon"><i class="fas fa-recycle"></i></div>
+                                <div class="about-feature-text">Eco Friendly</div>
+                            </div>
+                        </div>
+                        <a href="#" class="btn-primary" onclick="navigateTo('about'); return false;">
+                            Learn More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="section why-section">
+            <div class="section-container">
+                <div class="section-header" data-aos="fade-up">
+                    <div class="section-label"><i class="fas fa-gem"></i> Why Choose Us</div>
+                    <h2 class="section-title">What Makes Sky Bee Special</h2>
+                    <p class="section-subtitle">We combine tradition, quality, and passion to deliver an unmatched cafe experience.</p>
+                </div>
+                <div class="why-grid" data-aos="fade-up">
+                    <div class="why-card">
+                        <div class="why-icon"><i class="fas fa-leaf"></i></div>
+                        <h3 class="why-title">Fresh Beans</h3>
+                        <p class="why-text">Directly sourced from South Indian estates, roasted fresh daily.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-icon"><i class="fas fa-medal"></i></div>
+                        <h3 class="why-title">Premium Taste</h3>
+                        <p class="why-text">Curated blends by expert baristas for the perfect cup.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-icon"><i class="fas fa-hands-wash"></i></div>
+                        <h3 class="why-title">Hygienic Prep</h3>
+                        <p class="why-text">Highest standards of cleanliness and food safety.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-icon"><i class="fas fa-bolt"></i></div>
+                        <h3 class="why-title">Fast Service</h3>
+                        <p class="why-text">Quick turnaround without compromising on quality.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-icon"><i class="fas fa-couch"></i></div>
+                        <h3 class="why-title">Cozy Vibes</h3>
+                        <p class="why-text">Warm, aesthetic ambiance perfect for every mood.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cafe Experience Section -->
+        <section class="section experience-section">
+            <div class="section-container">
+                <div class="section-header" data-aos="fade-up">
+                    <div class="section-label"><i class="fas fa-utensils"></i> Experience</div>
+                    <h2 class="section-title">Your Cafe Experience</h2>
+                    <p class="section-subtitle">Multiple ways to enjoy Sky Bee Cafe — dine in, takeaway, or online delivery.</p>
+                </div>
+                <div class="experience-grid">
+                    <div class="experience-cards" data-aos="fade-right">
+                        <div class="experience-card">
+                            <div class="experience-card-icon"><i class="fas fa-utensils"></i></div>
+                            <h3 class="experience-card-title">Dine In</h3>
+                            <p class="experience-card-text">Enjoy our cozy ambiance with aesthetically designed interiors perfect for couples, friends, and families.</p>
+                        </div>
+                        <div class="experience-card">
+                            <div class="experience-card-icon"><i class="fas fa-shopping-bag"></i></div>
+                            <h3 class="experience-card-title">Takeaway</h3>
+                            <p class="experience-card-text">Grab your favorite coffee and snacks on the go. Eco-friendly packaging for a sustainable experience.</p>
+                        </div>
+                        <div class="experience-card">
+                            <div class="experience-card-icon"><i class="fas fa-motorcycle"></i></div>
+                            <h3 class="experience-card-title">Online Orders</h3>
+                            <p class="experience-card-text">Order via Swiggy, Zomato, or our own app. Fresh delivery right to your doorstep.</p>
+                        </div>
+                        <div class="experience-card">
+                            <div class="experience-card-icon"><i class="fas fa-wifi"></i></div>
+                            <h3 class="experience-card-title">Free WiFi</h3>
+                            <p class="experience-card-text">Stay connected while you sip. High-speed WiFi for remote work and social media sharing.</p>
+                        </div>
+                    </div>
+                    <div class="experience-center" data-aos="fade-left">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400&h=400&fit=crop" alt="Cafe Experience">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="section testimonials-section">
+            <div class="section-container">
+                <div class="section-header" data-aos="fade-up">
+                    <div class="section-label"><i class="fas fa-quote-left"></i> Testimonials</div>
+                    <h2 class="section-title">What Our Customers Say</h2>
+                    <p class="section-subtitle">Real experiences from real coffee lovers across India.</p>
+                </div>
+                <div class="testimonials-slider" data-aos="fade-up">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <p class="testimonial-text">As a coffee lover from Bangalore, I can say Sky Bee Cafe serves the most authentic Filter Coffee outside of South India. The ambiance is simply beautiful and the staff is incredibly warm.</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Priya Sharma">
+                            </div>
+                            <div>
+                                <div class="testimonial-name">Priya Sharma</div>
+                                <div class="testimonial-role">Product Designer, Pune</div>
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <p class="testimonial-text">I was impressed by the variety of Indian snacks available alongside world-class coffee. Whether you're a chai lover or an espresso fan, this is the perfect spot for everyone in the family!</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" alt="Ananya Patel">
+                            </div>
+                            <div>
+                                <div class="testimonial-name">Ananya Patel</div>
+                                <div class="testimonial-role">Marketing Lead, Delhi</div>
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <p class="testimonial-text">The Masala Chai and Croissant combo is addictive! Sky Bee has become our weekly weekend spot. Love their monsoon specials and the seasonal desserts they come up with. Truly world-class.</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face" alt="Rohit Mehta">
+                            </div>
+                            <div>
+                                <div class="testimonial-name">Rohit Mehta</div>
+                                <div class="testimonial-role">Software Engineer, Ahmedabad</div>
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <p class="testimonial-text">What sets Sky Bee apart is their attention to detail — from the latte art to the plating of their desserts. It feels premium yet affordable. My new favourite cafe in the city!</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" alt="Sneha Iyer">
+                            </div>
+                            <div>
+                                <div class="testimonial-name">Sneha Iyer</div>
+                                <div class="testimonial-role">Content Creator, Mumbai</div>
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="section gallery-section">
+            <div class="section-container">
+                <div class="section-header" data-aos="fade-up">
+                    <div class="section-label"><i class="fas fa-images"></i> Gallery</div>
+                    <h2 class="section-title">Moments at Sky Bee</h2>
+                    <p class="section-subtitle">A peek inside our aesthetic cafe world — from cups to corners.</p>
+                </div>
+                <div class="gallery-grid" data-aos="fade-up">
+                    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1200')">
+                        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&h=600&fit=crop" alt="Cafe Interior">
+                        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200')">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=350&fit=crop" alt="Coffee Cup">
+                        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1486427944544-d2c246c4df14?w=1200')">
+                        <img src="https://images.unsplash.com/photo-1486427944544-d2c246c4df14?w=400&h=350&fit=crop" alt="Desserts">
+                        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1200')">
+                        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=400&h=350&fit=crop" alt="Barista">
+                        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1459755486867-b55449bb39ff?w=1200')">
+                        <img src="https://images.unsplash.com/photo-1459755486867-b55449bb39ff?w=400&h=350&fit=crop" alt="Seating">
+                        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Offer Banner -->
+        <section class="section offer-section">
+            <div class="offer-banner" data-aos="fade-up">
+                <div class="offer-card">
+                    <div class="offer-content">
+                        <div class="offer-label"> Special Offer</div>
+                        <h2 class="offer-title">Join In and Get <span>25% OFF!</span></h2>
+                        <p class="offer-text">Subscribe to our newsletter and get a 25% discount code delivered to your inbox. Valid on your first order!</p>
+                        <a href="#newsletter" class="btn-accent">
+                            <i class="fas fa-envelope"></i> Claim Your Discount
+                        </a>
+                    </div>
+                    <div class="offer-image">
+                        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400&h=400&fit=crop" alt="Coffee Beans">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section class="section blog-section">
+            <div class="section-container">
+                <div class="section-header" data-aos="fade-up">
+                    <div class="section-label"><i class="fas fa-newspaper"></i> Our Blog</div>
+                    <h2 class="section-title">Latest From Our Cafe Blog</h2>
+                    <p class="section-subtitle">Tips, stories, and guides from our passionate team of baristas.</p>
+                </div>
+                <div class="blog-grid" data-aos="fade-up">
+                    <div class="blog-card" onclick="navigateTo('blogs')">
+                        <div class="blog-card-image">
+                            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&h=350&fit=crop" alt="Coffee Brewing">
+                        </div>
+                        <div class="blog-card-content">
+                            <div class="blog-card-meta">
+                                <span class="blog-card-tag">Tips</span>
+                                <span class="blog-card-date">Dec 15, 2024</span>
+                            </div>
+                            <h3 class="blog-card-title">The Art of Making Perfect Indian Filter Coffee at Home</h3>
+                            <p class="blog-card-excerpt">Learn the traditional South Indian method of brewing filter coffee with step-by-step instructions and pro tips.</p>
+                        </div>
+                    </div>
+                    <div class="blog-card" onclick="navigateTo('blogs')">
+                        <div class="blog-card-image">
+                            <img src="https://images.unsplash.com/photo-1559305616-3f99cd43e353?w=500&h=350&fit=crop" alt="Cafe Lifestyle">
+                        </div>
+                        <div class="blog-card-content">
+                            <div class="blog-card-meta">
+                                <span class="blog-card-tag">Lifestyle</span>
+                                <span class="blog-card-date">Dec 10, 2024</span>
+                            </div>
+                            <h3 class="blog-card-title">Why Indian Cafes Are the New Hangout Spots</h3>
+                            <p class="blog-card-excerpt">From college students to professionals, discover how Indian cafes are redefining social culture across the country.</p>
+                        </div>
+                    </div>
+                    <div class="blog-card" onclick="navigateTo('blogs')">
+                        <div class="blog-card-image">
+                            <img src="https://images.unsplash.com/photo-1488043630194-467519b2e6b7?w=500&h=350&fit=crop" alt="Desserts">
+                        </div>
+                        <div class="blog-card-content">
+                            <div class="blog-card-meta">
+                                <span class="blog-card-tag">Pairings</span>
+                                <span class="blog-card-date">Dec 5, 2024</span>
+                            </div>
+                            <h3 class="blog-card-title">Best Dessert & Coffee Combinations for Monsoon</h3>
+                            <p class="blog-card-excerpt">Discover the perfect pairings of Indian desserts with coffee varieties for the ultimate rainy day experience.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section" id="newsletter">
+            <div class="newsletter-card" data-aos="fade-up">
+                <div class="newsletter-inner">
+                    <div class="newsletter-content">
+                        <h2 class="newsletter-title">Subscribe & Get 25% OFF!</h2>
+                        <p class="newsletter-text">Join our community and receive exclusive offers, brewing tips, and seasonal specials directly to your inbox.</p>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Enter your email address">
+                            <button onclick="showNotification('Subscribed successfully! 🎉')">Subscribe</button>
+                        </div>
+                    </div>
+                    <div class="newsletter-image">
+                        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=300&h=300&fit=crop" alt="Coffee">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== ABOUT PAGE ==================== -->
+    <div class="page" id="page-about">
+        <div class="page-hero">
+            <div class="section-container">
+                <div class="breadcrumb">
+                    <a href="#" onclick="navigateTo('home'); return false;">Home</a>
+                    <i class="fas fa-chevron-right" style="font-size:10px; color: var(--text-light);"></i>
+                    <span>About Us</span>
+                </div>
+                <h1>Our Story</h1>
+                <p>From a small dream to a beloved cafe — every cup carries our passion.</p>
+            </div>
+        </div>
+        <section class="section">
+            <div class="section-container">
+                <div class="about-grid">
+                    <div class="about-images" data-aos="fade-right">
+                        <div class="about-img-main">
+                            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&h=450&fit=crop" alt="Our Cafe">
+                        </div>
+                    </div>
+                    <div class="about-content" data-aos="fade-left">
+                        <div class="section-label"><i class="fas fa-heart"></i> Our Journey</div>
+                        <h2 class="section-title">Started From Scratch</h2>
+                        <p class="about-text">Sky Bee Cafe was founded in 2018 in the heart of Pune, Maharashtra, by two passionate coffee enthusiasts who wanted to bring the richness of Indian coffee culture to the modern generation.</p>
+                        <p class="about-text">What started as a tiny kiosk selling filter coffee has now grown into a beloved chain with locations in Pune, Delhi, and Ahmedabad — each cafe designed to be a warm, aesthetic haven for coffee lovers.</p>
+                        <div class="about-features">
+                            <div class="about-feature">
+                                <div class="about-feature-icon"><i class="fas fa-store"></i></div>
+                                <div class="about-feature-text">3 Locations</div>
+                            </div>
+                            <div class="about-feature">
+                                <div class="about-feature-icon"><i class="fas fa-users"></i></div>
+                                <div class="about-feature-text">50+ Team Members</div>
+                            </div>
+                            <div class="about-feature">
+                                <div class="about-feature-icon"><i class="fas fa-star"></i></div>
+                                <div class="about-feature-text">4.8 Avg Rating</div>
+                            </div>
+                            <div class="about-feature">
+                                <div class="about-feature-icon"><i class="fas fa-coffee"></i></div>
+                                <div class="about-feature-text">100K+ Cups Served</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section" style="background: var(--white);">
+            <div class="section-container">
+                <div class="section-header" data-aos="fade-up">
+                    <div class="section-label"><i class="fas fa-users"></i> Our Team</div>
+                    <h2 class="section-title">Meet the People Behind the Beans</h2>
+                </div>
+                <div style="display:grid; grid-template-columns: repeat(4,1fr); gap:24px;" data-aos="fade-up">
+                    <div style="text-align:center;">
+                        <div style="width:150px;height:150px;border-radius:50%;overflow:hidden;margin:0 auto 16px;border:4px solid var(--accent-light);">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&crop=face" style="width:100%;height:100%;object-fit:cover;" alt="">
+                        </div>
+                        <h4 style="font-family:'Playfair Display',serif; font-size:18px; color:var(--primary);">Arjun Mehta</h4>
+                        <p style="font-size:13px; color:var(--text-light);">Founder & CEO</p>
+                    </div>
+                    <div style="text-align:center;">
+                        <div style="width:150px;height:150px;border-radius:50%;overflow:hidden;margin:0 auto 16px;border:4px solid var(--accent-light);">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop&crop=face" style="width:100%;height:100%;object-fit:cover;" alt="">
+                        </div>
+                        <h4 style="font-family:'Playfair Display',serif; font-size:18px; color:var(--primary);">Kavitha Reddy</h4>
+                        <p style="font-size:13px; color:var(--text-light);">Head Barista</p>
+                    </div>
+                    <div style="text-align:center;">
+                        <div style="width:150px;height:150px;border-radius:50%;overflow:hidden;margin:0 auto 16px;border:4px solid var(--accent-light);">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face" style="width:100%;height:100%;object-fit:cover;" alt="">
+                        </div>
+                        <h4 style="font-family:'Playfair Display',serif; font-size:18px; color:var(--primary);">Rahul Joshi</h4>
+                        <p style="font-size:13px; color:var(--text-light);">Head Chef</p>
+                    </div>
+                    <div style="text-align:center;">
+                        <div style="width:150px;height:150px;border-radius:50%;overflow:hidden;margin:0 auto 16px;border:4px solid var(--accent-light);">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&h=200&fit=crop&crop=face" style="width:100%;height:100%;object-fit:cover;" alt="">
+                        </div>
+                        <h4 style="font-family:'Playfair Display',serif; font-size:18px; color:var(--primary);">Meera Shah</h4>
+                        <p style="font-size:13px; color:var(--text-light);">Marketing Head</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== MENU PAGE ==================== -->
+    <div class="page" id="page-menu">
+        <div class="page-hero">
+            <div class="section-container">
+                <div class="breadcrumb">
+                    <a href="#" onclick="navigateTo('home'); return false;">Home</a>
+                    <i class="fas fa-chevron-right" style="font-size:10px; color: var(--text-light);"></i>
+                    <span>Menu</span>
+                </div>
+                <h1>Our Menu</h1>
+                <p>Explore our handcrafted beverages, delicious snacks, and irresistible desserts.</p>
+            </div>
+        </div>
+        <section class="section" style="background:var(--cream);">
+            <div class="section-container">
+                <div class="menu-categories" data-aos="fade-up">
+                    <button class="menu-category-btn active" onclick="filterMenu('all', this)">All</button>
+                    <button class="menu-category-btn" onclick="filterMenu('hot', this)">Hot Coffee</button>
+                    <button class="menu-category-btn" onclick="filterMenu('cold', this)">Cold Coffee</button>
+                    <button class="menu-category-btn" onclick="filterMenu('tea', this)">Tea & Chai</button>
+                    <button class="menu-category-btn" onclick="filterMenu('snack', this)">Snacks</button>
+                    <button class="menu-category-btn" onclick="filterMenu('dessert', this)">Desserts</button>
+                    <button class="menu-category-btn" onclick="filterMenu('bakery', this)">Bakery</button>
+                </div>
+                <div class="menu-grid" id="menuGrid">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== PRODUCT DETAIL PAGE ==================== -->
+    <div class="page" id="page-product">
+        <div class="page-hero">
+            <div class="section-container">
+                <div class="breadcrumb">
+                    <a href="#" onclick="navigateTo('home'); return false;">Home</a>
+                    <i class="fas fa-chevron-right" style="font-size:10px; color: var(--text-light);"></i>
+                    <a href="#" onclick="navigateTo('menu'); return false;">Menu</a>
+                    <i class="fas fa-chevron-right" style="font-size:10px; color: var(--text-light);"></i>
+                    <span id="productBreadcrumb">Product</span>
+                </div>
+            </div>
+        </div>
+        <section class="section" style="background:var(--cream);">
+            <div class="section-container">
+                <div class="product-detail-grid">
+                    <div class="product-detail-gallery" data-aos="fade-right">
+                        <div class="product-detail-main-image">
+                            <img id="productMainImg" src="" alt="">
+                        </div>
+                        <div class="product-detail-thumbs">
+                            <div class="product-detail-thumb active" onclick="changeProductImage(0)">
+                                <img id="thumb0" src="" alt="">
+                            </div>
+                            <div class="product-detail-thumb" onclick="changeProductImage(1)">
+                                <img id="thumb1" src="" alt="">
+                            </div>
+                            <div class="product-detail-thumb" onclick="changeProductImage(2)">
+                                <img id="thumb2" src="" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-detail-info" data-aos="fade-left">
+                        <span class="section-label" id="productCategory">Coffee</span>
+                        <h1 id="productName">Product Name</h1>
+                        <div class="product-detail-rating">
+                            <span class="stars">★★★★★</span>
+                            <span>(128 reviews)</span>
+                        </div>
+                        <div class="product-detail-price" id="productPrice">₹249</div>
+                        <p class="product-detail-desc" id="productDescription">Product description goes here.</p>
+                        <div class="product-detail-ingredients">
+                            <h4>Key Ingredients</h4>
+                            <div class="ingredient-tags" id="productIngredients">
+                            </div>
+                        </div>
+                        <div class="size-selector">
+                            <h4>Select Size</h4>
+                            <div class="size-options">
+                                <div class="size-option active" onclick="selectSize(this)">Small</div>
+                                <div class="size-option" onclick="selectSize(this)">Medium</div>
+                                <div class="size-option" onclick="selectSize(this)">Large</div>
+                            </div>
+                        </div>
+                        <div class="product-detail-actions">
+                            <button class="btn-primary" onclick="addToCartFromDetail()"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+                            <button class="btn-secondary"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="related-products">
+                    <h2 style="font-family:'Playfair Display',serif; font-size:28px; text-align:center; margin-bottom:32px; color:var(--primary);">You May Also Like</h2>
+                    <div class="products-grid" id="relatedProductsGrid" style="grid-template-columns: repeat(4,1fr);">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== GALLERY PAGE ==================== -->
+    <div class="page" id="page-gallery">
+        <div class="page-hero">
+            <div class="section-container">
+                <div class="breadcrumb">
+                    <a href="#" onclick="navigateTo('home'); return false;">Home</a>
+                    <i class="fas fa-chevron-right" style="font-size:10px; color: var(--text-light);"></i>
+                    <span>Gallery</span>
+                </div>
+                <h1>Our Gallery</h1>
+                <p>A visual journey through India's most aesthetic cafe experience.</p>
+            </div>
+        </div>
+        <section class="section" style="background:var(--cream);">
+            <div class="section-container">
+                <div class="gallery-page-grid" data-aos="fade-up">
+                    <div class="gallery-page-item" onclick="openLightbox('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1200')">
+                        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=500&h=400&fit=crop" alt="">
+                    </div>
+                    <div class="gallery-page-item" onclick="openLightbox('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200')">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&h=400&fit=crop" alt="">
+                    </div>
+                    <div class="gallery-page-item" onclick="openLightbox('https://images.unsplash.com/photo-1486427944544-d2c246c4df14?w=1200')">
+                        <img src="https://images.unsplash.com/photo-1486427944544-d2c246c4df14?w=500&h=400&fit=crop" alt="">
+                    </div>
+                    <div class="gallery-page-item" onclick="openLightbox('https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1200')">
+                        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=500&h=400&fit=crop" alt="">
+                    </div>
+                    <div class="gallery-page-item" onclick="openLightbox('https://images.unsplash.com/photo-1459755486867-b55449bb39ff?w=1200')">
+                        <img src="https://images.unsplash.com/photo-1459755486867-b55449bb39ff?w=500&h=400&fit=crop" alt="">
+                    </div>
+                    <div class="gallery-page-item" onclick="openLightbox('https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1200')">
+                        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=500&h=400&fit=crop" alt="">
+                    </div>
+                    <div class="gallery-page-item" onclick="openLightbox('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200')">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&h=400&fit=crop" alt="">
+                    </div>
+                    <div class="gallery-page-item" onclick="openLightbox('https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=1200')">
+                        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500&h=400&fit=crop" alt="">
+                    </div>
+                    <div class="gallery-page-item" onclick="openLightbox('https://images.unsplash.com/photo-1488043630194-467519b2e6b7?w=1200')">
+                        <img src="https://images.unsplash.com/photo-1488043630194-467519b2e6b7?w=500&h=400&fit=crop" alt="">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== BLOG PAGE ==================== -->
+    <div class="page" id="page-blogs">
+        <div class="page-hero">
+            <div class="section-container">
+                <div class="breadcrumb">
+                    <a href="#" onclick="navigateTo('home'); return false;">Home</a>
+                    <i class="fas fa-chevron-right" style="font-size:10px; color: var(--text-light);"></i>
+                    <span>Blog</span>
+                </div>
+                <h1>Our Blog</h1>
+                <p>Tips, stories, and guides from the world of Indian coffee culture.</p>
+            </div>
+        </div>
+        <section class="section" style="background:var(--cream);">
+            <div class="section-container">
+                <div class="blog-page-grid" data-aos="fade-up">
+                    <div class="blog-card">
+                        <div class="blog-card-image"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&h=350&fit=crop" alt=""></div>
+                        <div class="blog-card-content">
+                            <div class="blog-card-meta"><span class="blog-card-tag">Tips</span><span class="blog-card-date">Dec 15, 2024</span></div>
+                            <h3 class="blog-card-title">The Art of Making Perfect Indian Filter Coffee at Home</h3>
+                            <p class="blog-card-excerpt">Learn the traditional South Indian method of brewing filter coffee with step-by-step instructions.</p>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-card-image"><img src="https://images.unsplash.com/photo-1559305616-3f99cd43e353?w=500&h=350&fit=crop" alt=""></div>
+                        <div class="blog-card-content">
+                            <div class="blog-card-meta"><span class="blog-card-tag">Lifestyle</span><span class="blog-card-date">Dec 10, 2024</span></div>
+                            <h3 class="blog-card-title">Why Indian Cafes Are the New Hangout Spots</h3>
+                            <p class="blog-card-excerpt">Discover how Indian cafes are redefining social culture across the country.</p>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-card-image"><img src="https://images.unsplash.com/photo-1488043630194-467519b2e6b7?w=500&h=350&fit=crop" alt=""></div>
+                        <div class="blog-card-content">
+                            <div class="blog-card-meta"><span class="blog-card-tag">Pairings</span><span class="blog-card-date">Dec 5, 2024</span></div>
+                            <h3 class="blog-card-title">Best Dessert & Coffee Combinations for Monsoon</h3>
+                            <p class="blog-card-excerpt">Discover the perfect pairings of Indian desserts with coffee for the ultimate experience.</p>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-card-image"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=500&h=350&fit=crop" alt=""></div>
+                        <div class="blog-card-content">
+                            <div class="blog-card-meta"><span class="blog-card-tag">Trending</span><span class="blog-card-date">Nov 28, 2024</span></div>
+                            <h3 class="blog-card-title">Rise of Iced Beverages in Indian Summer</h3>
+                            <p class="blog-card-excerpt">How cold brew and iced lattes are dominating Indian cafe menus this year.</p>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-card-image"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&h=350&fit=crop" alt=""></div>
+                        <div class="blog-card-content">
+                            <div class="blog-card-meta"><span class="blog-card-tag">Health</span><span class="blog-card-date">Nov 20, 2024</span></div>
+                            <h3 class="blog-card-title">Health Benefits of Drinking Black Coffee Daily</h3>
+                            <p class="blog-card-excerpt">Explore the science-backed advantages of incorporating black coffee into your routine.</p>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-card-image"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=500&h=350&fit=crop" alt=""></div>
+                        <div class="blog-card-content">
+                            <div class="blog-card-meta"><span class="blog-card-tag">Guide</span><span class="blog-card-date">Nov 15, 2024</span></div>
+                            <h3 class="blog-card-title">Understanding Indian Coffee Bean Varieties</h3>
+                            <p class="blog-card-excerpt">Arabica vs Robusta — a deep dive into the beans that make Indian coffee special.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== CONTACT PAGE ==================== -->
+    <div class="page" id="page-contact">
+        <div class="page-hero">
+            <div class="section-container">
+                <div class="breadcrumb">
+                    <a href="#" onclick="navigateTo('home'); return false;">Home</a>
+                    <i class="fas fa-chevron-right" style="font-size:10px; color: var(--text-light);"></i>
+                    <span>Contact</span>
+                </div>
+                <h1>Get in Touch</h1>
+                <p>We'd love to hear from you. Reach out to us anytime.</p>
+            </div>
+        </div>
+        <section class="section" style="background:var(--cream);">
+            <div class="section-container">
+                <div class="contact-grid">
+                    <div data-aos="fade-right">
+                        <div class="contact-info-card">
+                            <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <div class="contact-info-title">Our Locations</div>
+                                <div class="contact-info-text">
+                                    <strong>Pune:</strong> Shop 12, FC Road, Pune, Maharashtra<br>
+                                    <strong>Delhi:</strong> 45, Connaught Place, New Delhi<br>
+                                    <strong>Ahmedabad:</strong> CG Road, Ahmedabad, Gujarat
+                                </div>
+                            </div>
+                        </div>
+                        <div class="contact-info-card">
+                            <div class="contact-info-icon"><i class="fas fa-phone"></i></div>
+                            <div>
+                                <div class="contact-info-title">Phone</div>
+                                <div class="contact-info-text">+91 12345 67890</div>
+                            </div>
+                        </div>
+                        <div class="contact-info-card">
+                            <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <div class="contact-info-title">Email</div>
+                                <div class="contact-info-text">noemail@gmail.com</div>
+                            </div>
+                        </div>
+                        <div class="contact-info-card">
+                            <div class="contact-info-icon"><i class="fas fa-clock"></i></div>
+                            <div>
+                                <div class="contact-info-title">Opening Hours</div>
+                                <div class="contact-info-text">
+                                    Mon - Fri: 8:00 AM - 11:00 PM<br>
+                                    Sat - Sun: 7:00 AM - 12:00 AM
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form" data-aos="fade-left">
+                        <h3 style="font-family:'Playfair Display',serif; font-size:24px; color:var(--primary); margin-bottom:24px;">Send Us a Message</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" placeholder="Your name">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" placeholder="+91 00000 00000">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <select>
+                                <option>General Inquiry</option>
+                                <option>Feedback</option>
+                                <option>Partnership</option>
+                                <option>Catering</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea placeholder="Write your message here..."></textarea>
+                        </div>
+                        <button class="btn-primary" style="width:100%; justify-content:center;" onclick="showNotification('Message sent successfully! 📨')">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== CART PAGE ==================== -->
+    <div class="page" id="page-cart">
+        <div class="page-hero">
+            <div class="section-container">
+                <div class="breadcrumb">
+                    <a href="#" onclick="navigateTo('home'); return false;">Home</a>
+                    <i class="fas fa-chevron-right" style="font-size:10px; color: var(--text-light);"></i>
+                    <span>Cart</span>
+                </div>
+                <h1>Your Cart</h1>
+                <p>Review your items and proceed to checkout.</p>
+            </div>
+        </div>
+        <section class="section" style="background:var(--cream);">
+            <div class="section-container">
+                <div class="cart-layout">
+                    <div class="cart-items" id="cartItems">
+                        <h3 style="font-family:'Playfair Display',serif; font-size:22px; color:var(--primary); margin-bottom:16px;">Cart Items</h3>
+                        <p id="emptyCartMsg" style="text-align:center; color:var(--text-light); padding:40px 0;">Your cart is empty. <a href="#" onclick="navigateTo('menu'); return false;" style="color:var(--accent);">Browse our menu</a></p>
+                        <div id="cartItemList"></div>
+                    </div>
+                    <div class="cart-summary">
+                        <h3>Order Summary</h3>
+                        <div class="cart-summary-row">
+                            <span>Subtotal</span>
+                            <span id="cartSubtotal">₹0</span>
+                        </div>
+                        <div class="cart-summary-row">
+                            <span>Delivery</span>
+                            <span id="cartDelivery">₹0</span>
+                        </div>
+                        <div class="cart-summary-row">
+                            <span>Tax (5%)</span>
+                            <span id="cartTax">₹0</span>
+                        </div>
+                        <div class="cart-summary-total">
+                            <span>Total</span>
+                            <span id="cartTotal">₹0</span>
+                        </div>
+                        <button class="btn-primary" style="width:100%; justify-content:center; margin-top:24px;" onclick="navigateTo('checkout')">
+                            Proceed to Checkout <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== CHECKOUT PAGE ==================== -->
+    <div class="page" id="page-checkout">
+        <div class="page-hero">
+            <div class="section-container">
+                <div class="breadcrumb">
+                    <a href="#" onclick="navigateTo('home'); return false;">Home</a>
+                    <i class="fas fa-chevron-right" style="font-size:10px; color: var(--text-light);"></i>
+                    <a href="#" onclick="navigateTo('cart'); return false;">Cart</a>
+                    <i class="fas fa-chevron-right" style="font-size:10px; color: var(--text-light);"></i>
+                    <span>Checkout</span>
+                </div>
+                <h1>Checkout</h1>
+                <p>Complete your order and enjoy your Sky Bee experience.</p>
+            </div>
+        </div>
+        <section class="section" style="background:var(--cream);">
+            <div class="section-container">
+                <div class="checkout-grid">
+                    <div>
+                        <div class="checkout-section" data-aos="fade-up">
+                            <h3>Delivery Information</h3>
+                            <div class="form-row">
+                                <div class="form-group"><label>First Name</label><input type="text" placeholder="John"></div>
+                                <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe"></div>
+                            </div>
+                            <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+                            <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 12345 67890"></div>
+                            <div class="form-group"><label>Delivery Address</label><textarea placeholder="Your full address here..."></textarea></div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>City</label>
+                                    <select>
+                                        <option>Pune, Maharashtra</option>
+                                        <option>Delhi</option>
+                                        <option>Ahmedabad, Gujarat</option>
+                                    </select>
+                                </div>
+                                <div class="form-group"><label>PIN Code</label><input type="text" placeholder="411001"></div>
+                            </div>
+                        </div>
+                        <div class="checkout-section" data-aos="fade-up">
+                            <h3>Payment Method</h3>
+                            <div class="payment-options">
+                                <label class="payment-option active">
+                                    <input type="radio" name="payment" checked>
+                                    <i class="fas fa-credit-card" style="color:var(--accent);"></i>
+                                    <div><strong>Credit/Debit Card</strong><br><small style="color:var(--text-light);">Visa, Mastercard, RuPay</small></div>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment">
+                                    <i class="fas fa-mobile-alt" style="color:var(--green);"></i>
+                                    <div><strong>UPI Payment</strong><br><small style="color:var(--text-light);">Google Pay, PhonePe, Paytm</small></div>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment">
+                                    <i class="fas fa-money-bill-wave" style="color:var(--purple);"></i>
+                                    <div><strong>Cash on Delivery</strong><br><small style="color:var(--text-light);">Pay when your order arrives</small></div>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment">
+                                    <i class="fas fa-wallet" style="color:var(--rose-dark);"></i>
+                                    <div><strong>Sky Bee Wallet</strong><br><small style="color:var(--text-light);">Use your wallet balance</small></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="cart-summary" data-aos="fade-up">
+                            <h3>Order Summary</h3>
+                            <div id="checkoutItems"></div>
+                            <hr style="border:none; border-top:1px solid var(--cream-dark); margin:16px 0;">
+                            <div class="cart-summary-row"><span>Subtotal</span><span id="checkoutSubtotal">₹0</span></div>
+                            <div class="cart-summary-row"><span>Delivery</span><span id="checkoutDelivery">₹39</span></div>
+                            <div class="cart-summary-row"><span>Tax (5%)</span><span id="checkoutTax">₹0</span></div>
+                            <div class="cart-summary-total"><span>Total</span><span id="checkoutTotal">₹0</span></div>
+                            <button class="btn-primary" style="width:100%; justify-content:center; margin-top:24px;" onclick="showNotification('Order placed successfully! 🎉'); cart=[]; updateCartUI();">
+                                <i class="fas fa-lock"></i> Place Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo" onclick="navigateTo('home'); return false;">
+                        <div class="logo-icon"><i class="fas fa-bee"></i></div>
+                        <div>
+                            <div class="logo-text">Sky Bee</div>
+                            <div class="logo-sub">Cafe & Bakery</div>
+                        </div>
+                    </a>
+                    <p>Experience premium Indian coffee delivered to your doorstep. Follow us for exclusive deals, brewing tips, and more!</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#" onclick="navigateTo('home'); return false;">Home</a></li>
+                        <li><a href="#" onclick="navigateTo('about'); return false;">About Us</a></li>
+                        <li><a href="#" onclick="navigateTo('menu'); return false;">Menu</a></li>
+                        <li><a href="#" onclick="navigateTo('gallery'); return false;">Gallery</a></li>
+                        <li><a href="#" onclick="navigateTo('blogs'); return false;">Blog</a></li>
+                        <li><a href="#" onclick="navigateTo('contact'); return false;">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Dine In</a></li>
+                        <li><a href="#">Takeaway</a></li>
+                        <li><a href="#">Online Order</a></li>
+                        <li><a href="#">Catering</a></li>
+                        <li><a href="#">Franchise</a></li>
+                        <li><a href="#">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Info</h4>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Pune, Delhi,<br>Ahmedabad, India</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 12345 67890</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>noemail@gmail.com</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Mon-Fri: 8AM-11PM<br>Sat-Sun: 7AM-12AM</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 Sky Bee Cafe. All rights reserved.</span>
+                <span>Built and Developed by <a href="#">Sky Bee Solutions</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        // ===== PRODUCT DATA =====
+        const products = [
+            { id:1, name:"Filter Coffee", category:"coffee", type:"hot", price:149, oldPrice:199, desc:"Traditional South Indian filter coffee brewed to perfection.", ingredients:["Chikmagalur Arabica","Chicory","Fresh Milk","Sugar"], img:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=300&h=300&fit=crop", imgs:["https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&fit=crop","https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&fit=crop","https://images.unsplash.com/photo-1511920170033-f8396924c348?w=600&fit=crop"], badge:"popular", rating:4.8 },
+            { id:2, name:"Cold Brew", category:"cold", type:"cold", price:249, oldPrice:299, desc:"Smooth, strong cold brewed coffee served over ice. Refreshingly bold.", ingredients:["Single Origin Arabica","Cold Water","Ice Cubes","Mint"], img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=300&h=300&fit=crop", imgs:["https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&fit=crop","https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=600&fit=crop","https://images.unsplash.com/photo-1553909489-cd47e0907980?w=600&fit=crop"], badge:"new", rating:4.7 },
+            { id:3, name:"Cappuccino", category:"coffee", type:"hot", price:219, oldPrice:null, desc:"Classic Italian cappuccino with rich espresso and velvety foam.", ingredients:["Espresso","Steamed Milk","Milk Foam","Cacao Powder"], img:"https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=300&h=300&fit=crop", imgs:["https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&fit=crop","https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&fit=crop","https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&fit=crop"], badge:null, rating:4.9 },
+            { id:4, name:"Espresso", category:"coffee", type:"hot", price:179, oldPrice:null, desc:"Bold, concentrated espresso shot from premium Indian beans.", ingredients:["Dark Roast Beans","Filtered Water"], img:"https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=300&h=300&fit=crop", imgs:["https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=600&fit=crop","https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&fit=crop","https://images.unsplash.com/photo-1511920170033-f8396924c348?w=600&fit=crop"], badge:null, rating:4.6 },
+            { id:5, name:"Masala Chai Latte", category:"coffee", type:"tea", price:189, oldPrice:229, desc:"Aromatic spiced chai blended with frothy steamed milk — Indian comfort in a cup.", ingredients:["Assam Tea","Cardamom","Cinnamon","Ginger","Steamed Milk"], img:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=300&h=300&fit=crop", imgs:["https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600&fit=crop","https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=600&fit=crop","https://images.unsplash.com/photo-1559305616-3f99cd43e353?w=600&fit=crop"], badge:"popular", rating:4.9 },
+            { id:6, name:"Iced Matcha Latte", category:"cold", type:"cold", price:269, oldPrice:null, desc:"Japanese matcha meets Indian style — a refreshing green tea latte served cold.", ingredients:["Premium Matcha","Oat Milk","Honey","Ice"], img:"https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=300&h=300&fit=crop", imgs:["https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=600&fit=crop","https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&fit=crop","https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=600&fit=crop"], badge:"new", rating:4.5 },
+            { id:7, name:"Chocolate Brownie", category:"desserts", type:"dessert", price:199, oldPrice:249, desc:"Rich, fudgy chocolate brownie with walnuts — baked fresh every morning.", ingredients:["Dark Chocolate","Walnuts","Butter","Cocoa","Eggs"], img:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=300&h=300&fit=crop", imgs:["https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&fit=crop","https://images.unsplash.com/photo-1488043630194-467519b2e6b7?w=600&fit=crop","https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&fit=crop"], badge:"popular", rating:4.8 },
+            { id:8, name:"Veg Loaded Sandwich", category:"snacks", type:"snack", price:229, oldPrice:null, desc:"Freshly toasted multi-grain sandwich loaded with veggies and cheese.", ingredients:["Multi-grain Bread","Bell Peppers","Cheese","Lettuce","Tomato"], img:"https://images.unsplash.com/photo-1528735602789-267b5fae1a46?w=300&h=300&fit=crop", imgs:["https://images.unsplash.com/photo-1528735602789-267b5fae1a46?w=600&fit=crop","https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&fit=crop","https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&fit=crop"], badge:null, rating:4.6 },
+            { id:9, name:"Glazed Donuts", category:"bakery", type:"bakery", price:129, oldPrice:159, desc:"Soft, fluffy donuts with sweet glaze — perfect with any coffee.", ingredients:["Flour","Sugar","Butter","Yeast","Glaze"], img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=300&h=300&fit=crop", imgs:["https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&fit=crop","https://images.unsplash.com/photo-1558326567-98ae2405596b?w=600&fit=crop","https://images.unsplash.com/photo-1587668178277-295251f900ce?w=600&fit=crop"], badge:"offer", rating:4.7 },
+            { id:10, name:"Mocha Frappe", category:"cold", type:"cold", price:279, oldPrice:null, desc:"Blend of espresso, chocolate, and milk — iced and blended to perfection.", ingredients:["Espresso","Chocolate Syrup","Milk","Ice","Whipped Cream"], img:"https://images.unsplash.com/photo-1553909489-cd47e0907980?w=300&h=300&fit=crop", imgs:["https://images.unsplash.com/photo-1553909489-cd47e0907980?w=600&fit=crop","https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&fit=crop","https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=600&fit=crop"], badge:null, rating:4.5 },
+            { id:11, name:"Classic Croissant", category:"bakery", type:"bakery", price:149, oldPrice:null, desc:"Flaky, buttery French-style croissant baked fresh every morning.", ingredients:["Butter","Flour","Yeast","Milk","Egg"], img:"https://images.unsplash.com/photo-1555507036-ab1f4038024a?w=300&h=300&fit=crop", imgs:["https://images.unsplash.com/photo-1555507036-ab1f4038024a?w=600&fit=crop","https://images.unsplash.com/photo-1587668178277-295251f900ce?w=600&fit=crop","https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&fit=crop"], badge:null, rating:4.6 },
+            { id:12, name:"Gulab Jamun Cheesecake", category:"desserts", type:"dessert", price:299, oldPrice:349, desc:"Indian-Italian fusion — creamy cheesecake with gulab jamun and rose syrup.", ingredients:["Cream Cheese","Gulab Jamun","Rose Syrup","Graham Cracker","Whipped Cream"], img:"https://images.unsplash.com/photo-1587668178277-295251f900ce?w=300&h=300&fit=crop", imgs:["https://images.unsplash.com/photo-1587668178277-295251f900ce?w=600&fit=crop","https://images.unsplash.com/photo-1488043630194-467519b2e6b7?w=600&fit=crop","https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&fit=crop"], badge:"new", rating:4.9 },
+            { id:13, name:"Butter Garlic Bread", category:"snacks", type:"snack", price:99, oldPrice:null, desc:"Warm, crispy garlic bread with butter and herbs — a cafe favourite.", ingredients:["French Bread","Butter","Garlic","Parsley","Cheese"], img:"https://images.unsplash.com/photo-1619535860434-ba1d8fa12536?w=300&h=300&fit=crop", imgs:["https://images.unsplash.com/photo-1619535860434-ba1d8fa12536?w=600&fit=crop","https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&fit=crop","https://images.unsplash.com/photo-1528735602789-267b5fae1a46?w=600&fit=crop"], badge:null, rating:4.4 },
+            { id:14, name:"Rasmalai Cake", category:"desserts", type:"dessert", price:349, oldPrice:399, desc:"Fusion dessert combining traditional rasmalai with moist vanilla cake.", ingredients:["Rasmalai Balls","Vanilla Cake","Saffron","Milk","Pistachios"], img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=300&h=300&fit=crop", imgs:["https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&fit=crop","https://images.unsplash.com/photo-1612533358621-e69b1e4e9e2b?w=600&fit=crop","https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&fit=crop"], badge:"popular", rating:4.8 },
+            { id:15, name:"Pani Puri Shot", category:"snacks", type:"snack", price:79, oldPrice:null, desc:"A cafe-style twist on the beloved street snack — one bite of crispy fun.", ingredients:["Semolina Puri","Tangy Water","Potatoes","Chickpeas","Chutney"], img:"https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=300&h=300&fit=crop", imgs:["https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=600&fit=crop","https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&fit=crop","https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&fit=crop"], badge:"offer", rating:4.5 },
+            { id:16, name:"Blueberry Cheesecake", category:"desserts", type:"dessert", price:329, oldPrice:379, desc:"Creamy New York-style cheesecake topped with fresh blueberry compote.", ingredients:["Cream Cheese","Blueberries","Graham Butter Base","Vanilla","Whipped Cream"], img:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=300&h=300&fit=crop", imgs:["https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600&fit=crop","https://images.unsplash.com/photo-1488043630194-467519b2e6b7?w=600&fit=crop","https://images.unsplash.com/photo-1587668178277-295251f900ce?w=600&fit=crop"], badge:null, rating:4.7 },
+        ];
+
+        let cart = [];
+        let currentProduct = null;
+
+        // ===== PRODUCTS RENDERING =====
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('productsGrid');
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+            grid.innerHTML = filtered.map(p => `
+                <div class="product-card" onclick="openProduct(${p.id})" data-aos="fade-up">
+                    <div class="product-card-image">
+                        ${p.badge ? `<span class="product-badge badge-${p.badge}">${p.badge === 'popular' ? '🔥 Popular' : p.badge === 'new' ? '✨ New' : '🏷️ Offer'}</span>` : ''}
+                        <button class="product-wishlist" onclick="event.stopPropagation(); this.classList.toggle('active')"><i class="fas fa-heart"></i></button>
+                        <img src="${p.img}" alt="${p.name}">
+                    </div>
+                    <div class="product-card-info">
+                        <div class="product-card-category">${p.category}</div>
+                        <div class="product-card-name">${p.name}</div>
+                        <div class="product-card-desc">${p.desc}</div>
+                        <div class="product-card-footer">
+                            <div class="product-card-price">₹${p.price} ${p.oldPrice ? `<span>₹${p.oldPrice}</span>` : ''}</div>
+                            <div class="product-card-rating">
+                                <i class="fas fa-star"></i> ${p.rating}
+                            </div>
+                        </div>
+                        <button class="product-add-btn" onclick="event.stopPropagation(); addToCart(${p.id})">
+                            <i class="fas fa-shopping-bag"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            AOS.refresh();
+        }
+
+        function filterProducts(filter, btn) {
+            document.querySelectorAll('.products-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            renderProducts(filter);
+        }
+
+        // ===== MENU RENDERING =====
+        function renderMenu(filter = 'all') {
+            const grid = document.getElementById('menuGrid');
+            const filtered = filter === 'all' ? products : products.filter(p => p.type === filter);
+            grid.innerHTML = filtered.map(p => `
+                <div class="menu-item" onclick="openProduct(${p.id})">
+                    <div class="menu-item-image"><img src="${p.img}" alt="${p.name}"></div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">${p.name}</div>
+                        <div class="menu-item-desc">${p.desc}</div>
+                        <div class="menu-item-bottom">
+                            <div class="menu-item-price">₹${p.price}</div>
+                            <button class="btn-primary" style="padding:8px 16px; font-size:12px;" onclick="event.stopPropagation(); addToCart(${p.id})">Add <i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterMenu(filter, btn) {
+            document.querySelectorAll('.menu-category-btn').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            renderMenu(filter);
+        }
+
+        // ===== PRODUCT DETAIL =====
+        function openProduct(id) {
+            currentProduct = products.find(p => p.id === id);
+            if (!currentProduct) return;
+            document.getElementById('productBreadcrumb').textContent = currentProduct.name;
+            document.getElementById('productCategory').textContent = currentProduct.category;
+            document.getElementById('productName').textContent = currentProduct.name;
+            document.getElementById('productPrice').textContent = `₹${currentProduct.price}`;
+            document.getElementById('productDescription').textContent = currentProduct.desc;
+            document.getElementById('productMainImg').src = currentProduct.imgs[0];
+            document.getElementById('thumb0').src = currentProduct.imgs[0];
+            document.getElementById('thumb1').src = currentProduct.imgs[1];
+            document.getElementById('thumb2').src = currentProduct.imgs[2];
+            document.getElementById('productIngredients').innerHTML = currentProduct.ingredients.map(i => `<span class="ingredient-tag">${i}</span>`).join('');
+            
+            // Related products
+            const related = products.filter(p => p.category === currentProduct.category && p.id !== id).slice(0, 4);
+            document.getElementById('relatedProductsGrid').innerHTML = related.map(p => `
+                <div class="product-card" onclick="openProduct(${p.id})" data-aos="fade-up">
+                    <div class="product-card-image">
+                        <img src="${p.img}" alt="${p.name}">
+                    </div>
+                    <div class="product-card-info">
+                        <div class="product-card-name">${p.name}</div>
+                        <div class="product-card-footer">
+                            <div class="product-card-price">₹${p.price}</div>
+                            <div class="product-card-rating"><i class="fas fa-star"></i> ${p.rating}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            navigateTo('product');
+        }
+
+        function changeProductImage(idx) {
+            if (currentProduct) {
+                document.getElementById('productMainImg').src = currentProduct.imgs[idx];
+                document.querySelectorAll('.product-detail-thumb').forEach((t, i) => {
+                    t.classList.toggle('active', i === idx);
+                });
+            }
+        }
+
+        function selectSize(el) {
+            el.parentElement.querySelectorAll('.size-option').forEach(o => o.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function addToCartFromDetail() {
+            if (currentProduct) {
+                addToCart(currentProduct.id);
+            }
+        }
+
+        // ===== CART =====
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            showNotification(`${product.name} added to cart!`);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function updateQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) {
+                    removeFromCart(id);
+                    return;
+                }
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartCount').textContent = count;
+            
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const delivery = cart.length > 0 ? 39 : 0;
+            const tax = Math.round(subtotal * 0.05);
+            const total = subtotal + delivery + tax;
+
+            document.getElementById('cartSubtotal').textContent = `₹${subtotal}`;
+            document.getElementById('cartDelivery').textContent = `₹${delivery}`;
+            document.getElementById('cartTax').textContent = `₹${tax}`;
+            document.getElementById('cartTotal').textContent = `₹${total}`;
+
+            // Cart items
+            const cartList = document.getElementById('cartItemList');
+            const emptyMsg = document.getElementById('emptyCartMsg');
+            if (cart.length === 0) {
+                emptyMsg.style.display = 'block';
+                cartList.innerHTML = '';
+            } else {
+                emptyMsg.style.display = 'none';
+                cartList.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-image"><img src="${item.img}" alt="${item.name}"></div>
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">₹${item.price}</div>
+                        </div>
+                        <div class="cart-item-qty">
+                            <button onclick="updateQty(${item.id}, -1)">−</button>
+                            <span>${item.qty}</span>
+                            <button onclick="updateQty(${item.id}, 1)">+</button>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" style="background:none;border:none;color:var(--rose-dark);cursor:pointer;font-size:16px;"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                `).join('');
+            }
+
+            // Checkout page items
+            const checkoutItems = document.getElementById('checkoutItems');
+            if (checkoutItems) {
+                checkoutItems.innerHTML = cart.map(item => `
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+                        <img src="${item.img}" style="width:50px;height:50px;border-radius:8px;object-fit:cover;">
+                        <div style="flex:1;"><strong style="font-size:14px;">${item.name}</strong><br><small style="color:var(--text-light);">Qty: ${item.qty}</small></div>
+                        <strong style="color:var(--accent-dark);">₹${item.price * item.qty}</strong>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('checkoutSubtotal').textContent = `₹${subtotal}`;
+            document.getElementById('checkoutTax').textContent = `₹${tax}`;
+            document.getElementById('checkoutTotal').textContent = `${total}`;
+        }
+
+        // ===== NAVIGATION =====
+        function navigateTo(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(`page-${page}`);
+            if (target) target.classList.add('active');
+            
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            document.querySelectorAll('.nav-links a').forEach(a => {
+                if (a.textContent.toLowerCase().includes(page) || (page === 'home' && a.textContent === 'Home')) {
+                    a.classList.add('active');
+                }
+            });
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => AOS.refresh(), 100);
+        }
+
+        // ===== NOTIFICATION =====
+        function showNotification(text) {
+            const notif = document.getElementById('notification');
+            document.getElementById('notificationText').textContent = text;
+            notif.classList.add('show');
+            setTimeout(() => notif.classList.remove('show'), 3000);
+        }
+
+        // ===== LIGHTBOX =====
+        function openLightbox(src) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightbox').classList.add('open');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+        }
+
+        // ===== MOBILE MENU =====
+        function openMobileMenu() {
+            document.getElementById('mobileMenu').classList.add('open');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.remove('open');
+        }
+
+        // ===== SCROLL EFFECTS =====
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('backToTop');
+            
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // Close lightbox on escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', () => {
+            // Hide loading screen
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 1500);
+
+            // Init AOS
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 100
+            });
+
+            // Render products
+            renderProducts();
+            renderMenu();
+        });
+    </script>
+</body>
+</html>
